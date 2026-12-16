@@ -21,15 +21,22 @@ public class CharacterController {
         return characterService.findAllCharacters();
     }
 
+
     @GetMapping("/character")
-    public CharacterDTO retrieveRandonPerson() {
-        return characterService.getPerson();
+    public ResponseEntity<CharacterDTO> retrieveRandomPerson() {
+        return ResponseEntity.ok(characterService.getPerson());
+    }
+    @GetMapping("character/find")
+    public ResponseEntity<CharacterDTO> findById(){
+        return ResponseEntity.ok(characterService.getPerson());
     }
 
     @PostMapping("/character/save")
-    public String saveRandomPerson() {
-        return characterService.saveCharacter(characterService.getPerson());
+    public ResponseEntity<CharacterDTO> saveRandomPerson() {
+        return ResponseEntity.ok(characterService.saveCharacter(characterService.getPerson()));
     }
+
+
 
     @PostMapping("/character/delete/{name}")
     public void deletebyName(@PathVariable String name) {
