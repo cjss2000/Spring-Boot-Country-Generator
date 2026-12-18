@@ -47,25 +47,16 @@ public class CharacterService {
         return characterRepository.findAll();
     }
 
-    public String findById(Character character){
-        characterRepository.findById(character.getId());
-        return "Character has been located by listed ID";
+    public Character findCharacterByIdTacos(UUID uuid){
+       return characterRepository.findById(uuid).get();
     }
 
-//  public Optional<Character> findById(UUID uuid){
-//        Character foundCharacter = null;
-//      if  (Optional<Character> foundCharacter = characterRepository.findById(uuid));
-//      return Optional.ofNullable(foundCharacter);
-//  }
+    public Character findCharacterByName(String name){
+        return characterRepository.findByName(name);
+    }
 
-//    public CharacterDTO findByName(Character character){
-//        characterRepository.findByName(character.getName());
-//        return CharacterDTO;
-//    }
-//    public CharacterDTO findCharacterByName(String characterName){
-//       characterRepository.findByName(characterName);
-//        return CharacterDTO;
-//    }
+
+
 
     public void deleteCharacter(String NametoDelete) {
         characterRepository.deleteCharacterByName(NametoDelete);

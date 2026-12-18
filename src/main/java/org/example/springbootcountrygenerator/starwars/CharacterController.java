@@ -1,9 +1,12 @@
 package org.example.springbootcountrygenerator.starwars;
 
+import org.example.springbootcountrygenerator.starwars.entity.Character;
 import org.example.springbootcountrygenerator.starwars.enums.TestEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/starwars")
@@ -30,6 +33,17 @@ public class CharacterController {
     public ResponseEntity<CharacterDTO> findById(){
         return ResponseEntity.ok(characterService.getPerson());
     }
+    @GetMapping("character/find/{id}")
+    public ResponseEntity<CharacterDTO> hi(@PathVariable UUID uuid){
+        CharacterDTO characterDTO = new CharacterDTO();
+        Character newCharacter = characterService.findCharacterByIdTacos(uuid);
+        characterDTO.setName(newCharacter.getName());
+        characterDTO.setEyeColor(newCharacter.getEyeColor());
+        characterDTO.setBirthYear(newCharacter.getBirthDate());
+
+        return ResponseEntity.ok(characterDTO);
+    }
+
 
     @PostMapping("/character/save")
     public ResponseEntity<CharacterDTO> saveRandomPerson() {

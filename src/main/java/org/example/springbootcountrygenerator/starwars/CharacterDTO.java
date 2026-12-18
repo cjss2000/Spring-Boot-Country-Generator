@@ -24,6 +24,7 @@ public class CharacterDTO {
 //
 //    private String height;
 
+    public CharacterDTO(){}
 
     public CharacterDTO(String name, String eyeColor, String birthYear ){
         this.name = name;
