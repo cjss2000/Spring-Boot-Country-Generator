@@ -15,5 +15,9 @@ public interface CharacterRepository extends CrudRepository<Character, UUID> {
 
     public Character findByName(String name);
 
+    public Character findCharacterById(UUID uuid);
+
+    public Character deleteCharacterById(UUID uuid);
+
 
 }

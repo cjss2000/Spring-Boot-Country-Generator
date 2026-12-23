@@ -33,17 +33,25 @@ public class CharacterController {
     public ResponseEntity<CharacterDTO> findById(){
         return ResponseEntity.ok(characterService.getPerson());
     }
-    @GetMapping("character/find/{id}")
+    @GetMapping("character/find/id/{id}")
     public ResponseEntity<CharacterDTO> hi(@PathVariable UUID uuid){
         CharacterDTO characterDTO = new CharacterDTO();
-        Character newCharacter = characterService.findCharacterByIdTacos(uuid);
+        Character newCharacter = characterService.findCharacterById(uuid);
         characterDTO.setName(newCharacter.getName());
         characterDTO.setEyeColor(newCharacter.getEyeColor());
         characterDTO.setBirthYear(newCharacter.getBirthDate());
 
         return ResponseEntity.ok(characterDTO);
     }
-
+    @GetMapping("character/find/name/{name}")
+    public ResponseEntity<CharacterDTO> findName(@PathVariable String name){
+        CharacterDTO characterDTO = new CharacterDTO();
+        Character newCharacter = characterService.findCharacterByName(name);
+        characterDTO.setName(newCharacter.getName());
+        characterDTO.setEyeColor(newCharacter.getEyeColor());
+        characterDTO.setBirthYear(newCharacter.getBirthDate());
+        return  ResponseEntity.ok(characterDTO);
+    }
 
     @PostMapping("/character/save")
     public ResponseEntity<CharacterDTO> saveRandomPerson() {
@@ -57,4 +65,9 @@ public class CharacterController {
         ResponseEntity.ok(TestEnum.INVALID_USER_ID);
         characterService.deleteCharacter(name);
     }
+    @PostMapping("/character/delete/{id}")
+    public ResponseEntity<CharacterDTO> deleteById(@PathVariable UUID uuid){
+        return  ResponseEntity.ok(characterService.deleteCharacterById(uuid));
+    }
+
 }

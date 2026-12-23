@@ -47,7 +47,7 @@ public class CharacterService {
         return characterRepository.findAll();
     }
 
-    public Character findCharacterByIdTacos(UUID uuid){
+    public Character findCharacterById(UUID uuid){
        return characterRepository.findById(uuid).get();
     }
 
@@ -56,7 +56,12 @@ public class CharacterService {
     }
 
 
-
+    public CharacterDTO deleteCharacterById(UUID uuid){
+      Character characterToDelete =  characterRepository.findCharacterById(uuid);
+        CharacterDTO DeletedAsDTO = new CharacterDTO(characterToDelete.getName(), characterToDelete.getEyeColor(), characterToDelete.getBirthDate());
+        characterRepository.deleteById(uuid);
+        return DeletedAsDTO;
+    }
 
     public void deleteCharacter(String NametoDelete) {
         characterRepository.deleteCharacterByName(NametoDelete);
