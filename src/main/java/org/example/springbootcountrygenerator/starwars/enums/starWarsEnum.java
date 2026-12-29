@@ -1,13 +1,15 @@
 package org.example.springbootcountrygenerator.starwars.enums;
 
-public enum TestEnum {
+public enum starWarsEnum {
 
     INVALID_USER_ID("The id you passed to this endpoint: //.... is invalid, try again"),
-    INVALID_FILM_NAME("");
+    INVALID_USER_NAME("Name not found"),
+    INVALID_FILM_NAME(""),
+    VALID_USER_NAME("Name found");
 
     private String value;
 
-    TestEnum(String value){
+    starWarsEnum(String value){
         this.value = value;
     }
 

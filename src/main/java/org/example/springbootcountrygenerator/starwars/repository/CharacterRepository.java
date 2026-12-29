@@ -13,7 +13,7 @@ public interface CharacterRepository extends CrudRepository<Character, UUID> {
     @Transactional
     public Character deleteCharacterByName(String name);
 
-    public Character findByName(String name);
+    public Character findCharacterByName(String name);
 
     public Character findCharacterById(UUID uuid);
 

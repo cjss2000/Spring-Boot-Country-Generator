@@ -52,7 +52,7 @@ public class CharacterService {
     }
 
     public Character findCharacterByName(String name){
-        return characterRepository.findByName(name);
+        return characterRepository.findCharacterByName(name);
     }
 
 
@@ -63,9 +63,18 @@ public class CharacterService {
         return DeletedAsDTO;
     }
 
+    public CharacterDTO deleteCharacterByName(String name){
+        Character characterToDelete =  characterRepository.findCharacterByName(name);
+        CharacterDTO DeletedAsDTO = new CharacterDTO(characterToDelete.getName(), characterToDelete.getEyeColor(), characterToDelete.getBirthDate());
+        characterRepository.deleteCharacterByName(name);
+        return DeletedAsDTO;
+    }
+
     public void deleteCharacter(String NametoDelete) {
         characterRepository.deleteCharacterByName(NametoDelete);
     }
 
+
 }
+
 
