@@ -1,6 +1,6 @@
 package org.example.springbootcountrygenerator.starwars.enums;
 
-public enum starWarsEnum {
+public enum ErrorMessages {
 
     INVALID_USER_ID("The id you passed to this endpoint: //.... is invalid, try again"),
     INVALID_USER_NAME("Name not found"),
@@ -9,7 +9,7 @@ public enum starWarsEnum {
 
     private String value;
 
-    starWarsEnum(String value){
+    ErrorMessages(String value){
         this.value = value;
     }
 

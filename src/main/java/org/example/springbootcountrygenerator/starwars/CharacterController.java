@@ -1,7 +1,7 @@
 package org.example.springbootcountrygenerator.starwars;
 
 import org.example.springbootcountrygenerator.starwars.entity.Character;
-import org.example.springbootcountrygenerator.starwars.enums.starWarsEnum;
+import org.example.springbootcountrygenerator.starwars.enums.ErrorMessages;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -61,13 +61,13 @@ public class CharacterController {
 
 
     @PostMapping("/character/delete/name/{name}")
-    public ResponseEntity<starWarsEnum> deleteCharacterByName(@PathVariable String name) {
+    public ResponseEntity<ErrorMessages> deleteCharacterByName(@PathVariable String name) {
         Character newCharacter = characterService.findCharacterByName(name);
         if (newCharacter == null) {
-            return ResponseEntity.ok(starWarsEnum.INVALID_USER_NAME);
+            return ResponseEntity.ok(ErrorMessages.INVALID_USER_NAME);
         } else {
             characterService.deleteCharacterByName(name);
-            return ResponseEntity.ok(starWarsEnum.VALID_USER_NAME);
+            return ResponseEntity.ok(ErrorMessages.VALID_USER_NAME);
 
         }
     }
