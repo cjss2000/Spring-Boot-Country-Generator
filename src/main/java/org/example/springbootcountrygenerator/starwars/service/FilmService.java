@@ -1,5 +1,6 @@
-package org.example.springbootcountrygenerator.starwars;
+package org.example.springbootcountrygenerator.starwars.service;
 
+import org.example.springbootcountrygenerator.starwars.dtos.FilmDTO;
 import org.example.springbootcountrygenerator.starwars.response.ApiFilmResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;

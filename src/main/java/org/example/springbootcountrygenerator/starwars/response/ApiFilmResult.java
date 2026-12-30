@@ -1,6 +1,6 @@
 package org.example.springbootcountrygenerator.starwars.response;
 
-import org.example.springbootcountrygenerator.starwars.FilmDTO;
+import org.example.springbootcountrygenerator.starwars.dtos.FilmDTO;
 
 public class ApiFilmResult {
 

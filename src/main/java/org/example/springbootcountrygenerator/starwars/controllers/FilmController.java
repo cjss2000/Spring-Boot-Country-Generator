@@ -1,6 +1,8 @@
-package org.example.springbootcountrygenerator.starwars;
+package org.example.springbootcountrygenerator.starwars.controllers;
 
 
+import org.example.springbootcountrygenerator.starwars.dtos.FilmDTO;
+import org.example.springbootcountrygenerator.starwars.service.FilmService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
