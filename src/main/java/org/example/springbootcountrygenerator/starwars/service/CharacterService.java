@@ -1,5 +1,6 @@
-package org.example.springbootcountrygenerator.starwars;
+package org.example.springbootcountrygenerator.starwars.service;
 
+import org.example.springbootcountrygenerator.starwars.dtos.CharacterDTO;
 import org.example.springbootcountrygenerator.starwars.entity.Character;
 import org.example.springbootcountrygenerator.starwars.repository.CharacterRepository;
 import org.example.springbootcountrygenerator.starwars.response.ApiCharacterResponse;
@@ -7,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.Optional;
 import java.util.Random;
 import java.util.UUID;
 
@@ -35,11 +35,11 @@ public class CharacterService {
         return randomint;
     }
 
-    public CharacterDTO saveCharacter(CharacterDTO characterDTO) {
+    public Character saveCharacter(CharacterDTO characterDTO) {
         Character character = new Character(characterDTO.getEyeColor(), characterDTO.getBirthYear(), characterDTO.getName());
         Character savedCharacter = characterRepository.save(character);
-        CharacterDTO newSavedCharacter = new CharacterDTO(savedCharacter.getName(), savedCharacter.getEyeColor(), savedCharacter.getBirthDate());
-        return newSavedCharacter ;
+        //CharacterDTO newSavedCharacter = new CharacterDTO(savedCharacter.getName(), savedCharacter.getEyeColor(), savedCharacter.getBirthDate());
+        return savedCharacter ;
     }
 
 

@@ -1,5 +1,7 @@
-package org.example.springbootcountrygenerator.starwars;
+package org.example.springbootcountrygenerator.starwars.controllers;
 
+import org.example.springbootcountrygenerator.starwars.dtos.CharacterDTO;
+import org.example.springbootcountrygenerator.starwars.service.CharacterService;
 import org.example.springbootcountrygenerator.starwars.entity.Character;
 import org.example.springbootcountrygenerator.starwars.enums.ErrorMessages;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +36,7 @@ public class CharacterController {
         return ResponseEntity.ok(characterService.getPerson());
     }
     @GetMapping("character/find/id/{id}")
-    public ResponseEntity<CharacterDTO> hi(@PathVariable UUID uuid){
+    public ResponseEntity<CharacterDTO> hi(@PathVariable("id") UUID uuid){
         CharacterDTO characterDTO = new CharacterDTO();
         Character newCharacter = characterService.findCharacterById(uuid);
         characterDTO.setName(newCharacter.getName());
@@ -54,7 +56,7 @@ public class CharacterController {
     }
 
     @PostMapping("/character/save")
-    public ResponseEntity<CharacterDTO> saveRandomPerson() {
+    public ResponseEntity<Character> saveRandomPerson() {
         return ResponseEntity.ok(characterService.saveCharacter(characterService.getPerson()));
     }
 

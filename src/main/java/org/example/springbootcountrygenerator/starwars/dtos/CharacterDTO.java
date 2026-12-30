@@ -1,4 +1,4 @@
-package org.example.springbootcountrygenerator.starwars;
+package org.example.springbootcountrygenerator.starwars.dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;

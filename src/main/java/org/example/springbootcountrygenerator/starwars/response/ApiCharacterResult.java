@@ -3,7 +3,7 @@ package org.example.springbootcountrygenerator.starwars.response;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.example.springbootcountrygenerator.starwars.CharacterDTO;
+import org.example.springbootcountrygenerator.starwars.dtos.CharacterDTO;
 
 @NoArgsConstructor
 @Getter
